@@ -1,4 +1,4 @@
-const CACHE='inippli-v12-titulo-dele';
+const CACHE='inippli-v13-sem-splash';
 const FILES=['./','index.html','app.js','manifest.webmanifest','icon.png','apple-touch-icon.png',
  'assets/mesh.js','assets/splash.jpg','assets/title-covered.jpg','assets/title-adult.jpg',
  'assets/tex-covered.jpg','assets/tex-adult.jpg'];

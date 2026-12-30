@@ -8,7 +8,7 @@ const params=new URLSearchParams(location.search);
    A coberta só abre se pedida explicitamente: ?covered=1 */
 const VARIANT=params.get('covered')==='1'?'covered':'adult';
 localStorage.removeItem('nippleMode');localStorage.removeItem('nippleVariant');
-let state='splash'; // splash | title | game
+let state='title'; // title | game (sem splash)
 let score=parseInt(localStorage.getItem('nippleScore')||'0',10)||0;
 
 /* ---------- sons reais (5 Ogg originais -> MP3), um por vez ---------- */
@@ -341,7 +341,7 @@ function show(id){
 $('title').style.setProperty('--title-img','url(assets/title-'+VARIANT+'.jpg)');
 $('score').textContent=' Score: '+score;
 setupBreasts();resize();
-setTimeout(()=>{state='title';show('title');},1400); // splash loading
+show('title');
 $('btnStart').addEventListener('click',async()=>{
   unlockAudio();requestMotion();
   const bar=$('progress');bar.style.display='block';
@@ -354,8 +354,7 @@ $('btnStart').addEventListener('click',async()=>{
   })();
 });
 $('btnExit').addEventListener('click',()=>{
-  state='splash';show('splash');
-  setTimeout(()=>{state='title';show('title');},1400);
+  state='title';show('title');
 });
 function backToTitle(){
   state='title';show('title');pointers.clear();edgeSwipe=null;
